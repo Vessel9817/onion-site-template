@@ -25,13 +25,14 @@
       "datasourceTemplate": "github-releases"
     },
     {
-      "customType": "regex",
+      "customType": "jsonata",
+      "fileFormat": "yaml",
       "description": "Docker Engine version used by CI",
       "managerFilePatterns": [
         "/^\\.github/workflows/[^/]*\\.ya?ml$/"
       ],
       "matchStrings": [
-        "DOCKER_VERSION: (?<currentValue>v\\S+)"
+        "env.{ 'currentValue': DOCKER_VERSION }"
       ],
       "depNameTemplate": "docker",
       "packageNameTemplate": "moby/moby",
@@ -40,13 +41,14 @@
       "depTypeTemplate": "deps-dev"
     },
     {
-      "customType": "regex",
+      "customType": "jsonata",
+      "fileFormat": "yaml",
       "description": "Docker Compose version used by CI",
       "managerFilePatterns": [
         "/^\\.github/workflows/[^/]*\\.ya?ml$$/"
       ],
       "matchStrings": [
-        "DOCKER_COMPOSE_VERSION: (?<currentValue>v\\S+)"
+        "env.{ 'currentValue': DOCKER_COMPOSE_VERSION }"
       ],
       "depNameTemplate": "docker/compose",
       "datasourceTemplate": "github-releases",
