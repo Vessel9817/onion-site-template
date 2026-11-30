@@ -9,7 +9,6 @@
   "env": {
     "npm_config_workspaces": "false"
   },
-  "automergeStrategy": "squash",
   "customManagers": [
     {
       "customType": "regex",
