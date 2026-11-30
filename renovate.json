@@ -28,7 +28,7 @@
       "customType": "regex",
       "description": "Docker Engine version used by CI",
       "managerFilePatterns": [
-        "/^\\.github/workflows/ci\\.yml$/"
+        "/^\\.github/workflows/[^/]*\\.ya?ml$/"
       ],
       "matchStrings": [
         "DOCKER_VERSION: (?<currentValue>v\\S+)"
@@ -43,7 +43,7 @@
       "customType": "regex",
       "description": "Docker Compose version used by CI",
       "managerFilePatterns": [
-        "/^\\.github/workflows/ci\\.yml$/"
+        "/^\\.github/workflows/[^/]*\\.ya?ml$$/"
       ],
       "matchStrings": [
         "DOCKER_COMPOSE_VERSION: (?<currentValue>v\\S+)"
