@@ -6,6 +6,9 @@
   "git-submodules": {
     "enabled": true
   },
+  "env": {
+    "npm_config_workspaces": "false"
+  },
   "automergeStrategy": "squash",
   "customManagers": [
     {
