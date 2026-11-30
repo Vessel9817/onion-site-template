@@ -5,11 +5,13 @@
         "no-hard-tabs": true
     },
     "globs": [
-        "../../**/*.{md,markdown}",
-        "!**/node_modules",
-        "!../../src/onionprobe/onionprobe",
+        "../../*.md",
+        "../../docs/**/*.md"
+    ],
+    "ignores": [
+        "**/node_modules/",
         // Ignore LICENSE files, because they shouldn't be modified
-        "!**/LICENSE*",
-        "!**/*.license"
+        "**/LICENSE*",
+        "**/*.license"
     ]
 }
