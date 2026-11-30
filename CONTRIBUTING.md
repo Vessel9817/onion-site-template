@@ -51,6 +51,15 @@ npm run test:smoke:start
 npm run test:smoke:stop
 ```
 
+### Renovate
+
+This repository has dependency updates managed by Renovate, whose global
+configuration we manage in [Vessel9817/renovate-config][].
+See the [Renovate docs][] for the repository configuration, hosted here in
+`renovate.json`, and [Renovate global docs][] for the global self-hosted
+configuration, hosted upstream. Settings are [inherited][renovate-overview]
+from upstream.
+
 ### Dependencies
 
 Dependabot updates npm packages in the root `package-lock.json`.
@@ -103,4 +112,8 @@ npm run eslint
 npm run eslint:fix
 ```
 
+[Vessel9817/renovate-config]: https://github.com/Vessel9817/renovate-config
+[Renovate docs]: https://docs.renovatebot.com/configuration-options/
+[Renovate global docs]: https://docs.renovatebot.com/self-hosted-configuration/
+[renovate-overview]: https://docs.renovatebot.com/config-overview/
 [wtfjs]: https://github.com/denysdovhan/wtfjs
