@@ -62,8 +62,10 @@ from upstream.
 
 ### Dependencies
 
-Dependabot updates npm packages in the root `package-lock.json`.
-Renovate updates base images, GitHub Actions and the other pinned versions.
+> [!NOTE]
+> This section is only necessary when messing with npm dependencies.
+> Renovate handles that, so you should either be messing with Renovate
+> or a failed Renovate PR.
 
 The express and mongo images install from their workspace's own
 `package-lock.json`, which Dependabot version updates leave alone.
