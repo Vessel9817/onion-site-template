@@ -107,7 +107,11 @@
       "matchDatasources": ["npm"],
       "postUpgradeTasks": {
         "commands": [
+          // Install tool dependencies
+          "npm ci --prefix=./src/workspaces --no-fund --ignore-scripts",
+          // Sync workspace lockfiles
           "npm run workspaces:fix",
+          // Resolve any formatting/installation issues
           "npm i --no-fund --ignore-scripts"
         ],
         "fileFilters": [
