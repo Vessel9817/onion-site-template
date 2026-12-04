@@ -5,7 +5,8 @@ FROM ${ALPINE_VERSION}
 WORKDIR /project/
 RUN \
     apk update \
-    && apk add --no-cache socat
+    && apk add --no-cache \
+        socat=1.8.1.3-r1
 
 ARG USER=1000:1000
 COPY --link --chmod=+x [ "./entrypoint.sh", "./" ]

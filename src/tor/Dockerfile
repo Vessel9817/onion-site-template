@@ -7,7 +7,7 @@ FROM ${PYTHON_VERSION} AS vanguards
 
 RUN apt-get update -qq \
     && apt-get install -yqq --no-install-recommends \
-        python3-stem \
+        python3-stem=1.8.2-1.1 \
     && apt-get clean -qq \
     && rm -rf /var/lib/apt/lists/*
 
@@ -23,8 +23,8 @@ FROM vanguards AS run
 
 RUN apt-get update -qq \
     && apt-get install -yqq --no-install-recommends \
-        curl \
-        tor \
+        curl=8.14.1-2+deb13u7 \
+        tor=0.4.9.15-0+deb13u1 \
     && apt-get clean -qq \
     && rm -rf /var/lib/apt/lists/* \
     && chmod 700 -R "/var/lib/tor" \
