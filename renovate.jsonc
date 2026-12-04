@@ -94,7 +94,7 @@
         "/^src/tor/Dockerfile$/"
       ],
       "matchStrings": [
-        "ARG VANGUARDS_URL=https://github.com/mikeperry-tor/vanguards.git#(?<currentDigest>[0-9a-f]{40})"
+        "ARG VANGUARDS_URL=https://github.com/mikeperry-tor/vanguards\\.git#(?<currentDigest>[0-9a-f]{40})"
       ],
       "depNameTemplate": "mikeperry-tor/vanguards",
       "packageNameTemplate": "https://github.com/mikeperry-tor/vanguards",
