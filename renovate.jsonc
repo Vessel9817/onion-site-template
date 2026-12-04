@@ -1,5 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "addLabels": ["dependencies"],
   "env": {
     "npm_config_workspaces": "false"
   },
@@ -31,7 +32,8 @@
       "packageNameTemplate": "moby/moby",
       "datasourceTemplate": "github-releases",
       "extractVersionTemplate": "^docker-(?<version>.+)$",
-      "depTypeTemplate": "deps-dev"
+      "depTypeTemplate": "ci",
+      "addLabels": ["github_actions"]
     },
     {
       "customType": "jsonata",
@@ -45,7 +47,8 @@
       ],
       "depNameTemplate": "docker/compose",
       "datasourceTemplate": "github-releases",
-      "depTypeTemplate": "deps-dev"
+      "depTypeTemplate": "ci",
+      "addLabels": ["github_actions"]
     },
     {
       "customType": "regex",
@@ -105,6 +108,7 @@
   "packageRules": [
     {
       "matchDatasources": ["npm"],
+      "addLabels": ["javascript"],
       "postUpgradeTasks": {
         "commands": [
           // Install tool dependencies
@@ -139,5 +143,8 @@
       ],
       "groupName": "markdownlint-cli2"
     }
-  ]
+  ],
+  "vulnerabilityAlerts": {
+    "addLabels": ["security"]
+  }
 }
