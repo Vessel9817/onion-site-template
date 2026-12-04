@@ -8,7 +8,8 @@ FROM ${PYTHON_VERSION} AS vanguards
 RUN apt-get update -qq \
     && apt-get install -yqq --no-install-recommends \
         python3-stem \
-    && apt-get clean -qq
+    && apt-get clean -qq \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /project/
 ARG VANGUARDS_URL=https://github.com/mikeperry-tor/vanguards.git#6aea6ce32b06098a597f4203ec3fbb06a0859bab
@@ -24,7 +25,8 @@ RUN apt-get update -qq \
     && apt-get install -yqq --no-install-recommends \
         curl \
         tor \
-    && apt-get clean \
+    && apt-get clean -qq \
+    && rm -rf /var/lib/apt/lists/* \
     && chmod 700 -R "/var/lib/tor" \
     && chown -R debian-tor:debian-tor "/var/lib/tor" \
     && chown -R debian-tor:debian-tor "/etc/tor"
