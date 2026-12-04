@@ -8,7 +8,7 @@ COPY [ "./package.json", "./package-lock.json*", "./npm-shrinkwrap.json*", "./" 
 
 ARG LICENSE_REPORT_APP_PATH="./src/license-report"
 COPY --link [ "${LICENSE_REPORT_APP_PATH}/package.json", "./src/license-report/" ]
-RUN npm ci --no-fund -w "${LICENSE_REPORT_APP_PATH}" --omit=dev
+RUN npm ci --no-fund -w "${LICENSE_REPORT_APP_PATH}"
 
 ARG EXPRESS_APP_PATH="./src/express"
 COPY --link [ "${EXPRESS_APP_PATH}/package.json", "./packages/express.json" ]
