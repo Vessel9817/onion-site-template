@@ -32,8 +32,7 @@
       "packageNameTemplate": "moby/moby",
       "datasourceTemplate": "github-releases",
       "extractVersionTemplate": "^docker-(?<version>.+)$",
-      "depTypeTemplate": "ci",
-      "addLabels": ["github_actions"]
+      "depTypeTemplate": "ci"
     },
     {
       "customType": "jsonata",
@@ -47,8 +46,7 @@
       ],
       "depNameTemplate": "docker/compose",
       "datasourceTemplate": "github-releases",
-      "depTypeTemplate": "ci",
-      "addLabels": ["github_actions"]
+      "depTypeTemplate": "ci"
     },
     {
       "customType": "regex",
@@ -142,6 +140,13 @@
         "DavidAnson/markdownlint-cli2"
       ],
       "groupName": "markdownlint-cli2"
+    },
+    {
+      "matchPackageNames": [
+        "moby/moby",
+        "docker/compose"
+      ],
+      "addLabels": ["github_actions"]
     }
   ],
   "vulnerabilityAlerts": {
