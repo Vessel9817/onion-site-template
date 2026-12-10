@@ -245,5 +245,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Checkout global config
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: Vessel9817/renovate-config
+          path: renovate-config
       - name: Validate Renovate config
         run: renovate-config-validator
+        env:
+          RENOVATE_GLOBAL_CONFIG: ${{ github.workspace }}/renovate-config/renovate-global.json
