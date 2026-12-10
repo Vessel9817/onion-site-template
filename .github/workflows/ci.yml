@@ -224,3 +224,35 @@ jobs:
         run: >-
           docker compose --profile production -f docker-compose.yml
           -f .github/smoke/docker-compose.yml logs
+  # Validates the repository Renovate config
+  validate-renovate:
+    permissions:
+      contents: read
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    container:
+      image: ghcr.io/renovatebot/renovate:44.240.0-full@sha256:2a47f36a5cd01659b45623e304762d2b3f527fa74a17bc57ae1879b8d22b8e80
+      # GitHub-hosted runners run as `1001:127` (ubuntu:docker)
+      options: -u 1001:0 --group-add 1000 --group-add 12021 --group-add 127
+    strategy:
+      matrix:
+        os: [ubuntu-24.04]
+    steps:
+      # https://docs.renovatebot.com/getting-started/installing-onboarding/#self-hosting-on-windows
+      - name: Configure Git user
+        run: git config --global core.autocrlf input
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Checkout global config
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: Vessel9817/renovate-config
+          path: renovate-config
+      - name: Validate Renovate config
+        run: renovate-config-validator
+        env:
+          LOG_LEVEL: debug
+          RENOVATE_CONFIG: ${{ github.workspace }}/renovate-config/renovate-global.json
