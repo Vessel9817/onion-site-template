@@ -254,4 +254,5 @@ jobs:
       - name: Validate Renovate config
         run: renovate-config-validator
         env:
+          LOG_LEVEL: debug
           RENOVATE_CONFIG: ${{ github.workspace }}/renovate-config/renovate-global.json
