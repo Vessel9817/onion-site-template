@@ -255,4 +255,3 @@ jobs:
         run: renovate-config-validator --strict --no-global
         env:
           LOG_LEVEL: debug
-          RENOVATE_GLOBAL_CONFIG: ${{ github.workspace }}/renovate-config/renovate-global.json
