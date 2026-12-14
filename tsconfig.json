@@ -31,6 +31,7 @@
         "outDir": "./dist" // See also: https://stackoverflow.com/a/48798945
     },
     "include": [
+        "./*",
         "./src/eslint/**/*",
         "./src/workspaces/**/*"
     ],
