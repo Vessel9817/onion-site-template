@@ -255,3 +255,4 @@ jobs:
         run: renovate-config-validator --strict --no-global
         env:
           LOG_LEVEL: debug
+          RENOVATE_ALLOWED_ENV: '.*'
