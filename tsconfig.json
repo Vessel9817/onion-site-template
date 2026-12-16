@@ -30,7 +30,10 @@
         "stripInternal": true,
         "outDir": "./dist" // See also: https://stackoverflow.com/a/48798945
     },
-    "include": ["./src/eslint/**/*", "./src/workspaces/**/*"],
+    "include": [
+        "./src/eslint/**/*",
+        "./src/workspaces/**/*"
+    ],
     "exclude": [
         "**/coverage/",
         "**/licenses/",
