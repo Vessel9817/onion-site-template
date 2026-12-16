@@ -1,8 +1,5 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "github>Vessel9817/renovate-config//renovate-global.json"
-  ],
   "addLabels": ["dependencies"],
   "env": {
     "npm_config_workspaces": "false"
