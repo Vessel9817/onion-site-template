@@ -119,10 +119,6 @@
           // Resolve any formatting/installation issues
           "npm i --no-fund --ignore-scripts"
         ],
-        "fileFilters": [
-          "**/package.json",
-          "**/package-lock.json"
-        ],
         "installTools": {
           "node": {}
         },
