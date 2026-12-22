@@ -126,6 +126,12 @@
       }
     },
     {
+      "description": "Ignore local Docker images",
+      "matchPackageNames": ["/^website-/"],
+      "matchManagers": ["docker-compose"],
+      "enabled": false
+    },
+    {
       "description": "Bump GitHub Actions workflows",
       "matchManagers": ["github-actions", "nvm"],
       "addLabels": ["github_actions"]
