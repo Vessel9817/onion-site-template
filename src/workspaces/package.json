@@ -21,9 +21,9 @@
         "fix": "tsx cli.ts --fix"
     },
     "devDependencies": {
-        "@types/semver": "^7.8.0",
-        "commander": "^15.1.0",
-        "semver": "^7.8.6",
-        "tsx": "^4.23.15"
+        "@types/semver": "7.8.0",
+        "commander": "15.1.0",
+        "semver": "7.8.6",
+        "tsx": "4.23.15"
     }
 }
