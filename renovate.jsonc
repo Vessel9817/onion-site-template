@@ -151,6 +151,16 @@
         "docker/compose"
       ],
       "addLabels": ["github_actions"]
+    },
+    {
+      "description": "Bump Node.js",
+      "matchPackageNames": ["node"],
+      "groupName": "node"
+    },
+    {
+      "description": "Bump Node.js major versions",
+      "matchManagers": ["nvm"],
+      "groupName": "node"
     }
   ],
   "vulnerabilityAlerts": {
