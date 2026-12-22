@@ -126,6 +126,11 @@
       }
     },
     {
+      "description": "Bump GitHub Actions workflows",
+      "matchManagers": ["github-actions", "nvm"],
+      "addLabels": ["github_actions"]
+    },
+    {
       "description": "Bump the Prometheus image and the version in Grafana's data source in one pull request",
       "matchPackageNames": [
         "prom/prometheus"
@@ -146,6 +151,16 @@
         "docker/compose"
       ],
       "addLabels": ["github_actions"]
+    },
+    {
+      "description": "Bump Node.js",
+      "matchPackageNames": ["node"],
+      "groupName": "node"
+    },
+    {
+      "description": "Bump Node.js major versions",
+      "matchManagers": ["nvm"],
+      "groupName": "node"
     }
   ],
   "vulnerabilityAlerts": {
