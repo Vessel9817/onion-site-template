@@ -24,6 +24,7 @@ src/onionbalance/config/
 
 # Development
 /coverage
+/renovate-config
 
 # Deployment
 **/build
