@@ -79,7 +79,7 @@ services:
     logging: *logging
   prometheus:
     container_name: prometheus
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
     restart: always
     healthcheck:
       test: [
