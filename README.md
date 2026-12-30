@@ -133,6 +133,17 @@ This domain should also be specified in `src/onionprobe/config.yml`
 and `src/onionprobe/prometheus-tests.yml` where the placeholder onion address
 `abcdefghabcdefghabcdefghabcdefghabcdefghabcdefghabcdefgh.onion` is present.
 
+If you change how tor exposes its control port in
+[`src/tor/torrc`](./src/tor/torrc), pass the matching [Vanguards][vanguards]
+arguments through the `VANGUARDS_ARGS` environment variable of the `tor` service
+in [`docker-compose.yml`](./docker-compose.yml). They are split on whitespace,
+so an argument can't contain spaces:
+
+```yaml
+environment:
+  - VANGUARDS_ARGS=--control_ip 127.0.0.1 --control_port 9052
+```
+
 ## Running
 
 ### Production
@@ -236,6 +247,7 @@ See the [Contributing guidelines](./CONTRIBUTING.md).
 [codeql-workflow]: https://github.com/Vessel9817/onion-site-template/actions/workflows/codeql.yml
 [codeql-badge]: https://github.com/Vessel9817/onion-site-template/actions/workflows/codeql.yml/badge.svg
 [onionmine]: https://onionservices.torproject.org/apps/base/onionmine/
+[vanguards]: https://github.com/mikeperry-tor/vanguards
 [kompose]: https://kubernetes.io/docs/tasks/configure-pod-container/translate-compose-kubernetes/
 [onionprobe]: https://gitlab.torproject.org/tpo/onion-services/onionprobe
 [onionscan]: https://github.com/harr1424/onionscan
