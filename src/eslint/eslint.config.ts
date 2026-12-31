@@ -142,6 +142,8 @@ const JS_CONFIG: ConfigObject = {
                 allowConstantLoopConditions: 'only-allowed-literals'
             }
         ],
+        // https://typescript-eslint.io/rules/no-unsafe-class-instance-assignment
+        '@typescript-eslint/no-unsafe-class-instance-assignment': ['off'],
         // https://typescript-eslint.io/rules/restrict-template-expressions
         '@typescript-eslint/restrict-template-expressions': ['error'],
 
