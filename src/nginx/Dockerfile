@@ -1,4 +1,4 @@
-ARG OPENRESTY_VERSION=openresty/openresty:noble
+ARG OPENRESTY_VERSION=openresty/openresty:noble@sha256:83362105f98813a32edb12fd11666c8de07184ebf1077840a81bd11c38e96e63
 
 # Ran as root to read secrets on startup
 FROM ${OPENRESTY_VERSION} AS openresty-gixy
